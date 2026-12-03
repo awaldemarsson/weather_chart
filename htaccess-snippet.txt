@@ -1,0 +1,13 @@
+# Add these lines to the .htaccess file in the /vvis/ folder (create it if it doesn't exist).
+
+# Browsers must always ask the server whether stations.json has changed
+<Files "stations.json">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache"
+    </IfModule>
+</Files>
+
+# Compress JSON (about 175 kB -> 30 kB for ~1000 stations)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
